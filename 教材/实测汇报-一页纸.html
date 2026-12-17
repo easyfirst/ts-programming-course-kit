@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>第 8、10 章代码实测汇报</title>
+<style>
+  @page { size: A4 portrait; margin: 9mm 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    color: #1b1f24; font-size: 10px; line-height: 1.38;
+    background: #fff;
+  }
+  .wrap { max-width: 186mm; margin: 0 auto; }
+  h1 { font-size: 17px; margin: 0 0 2px; letter-spacing: .3px; }
+  .sub { color: #5a6472; font-size: 9.3px; margin-bottom: 6px; }
+  .badge { display:inline-block; background:#0b6e4f; color:#fff; padding:1px 7px; border-radius:9px; font-size:9px; margin-left:6px; vertical-align:2px;}
+  .lede {
+    background: #eef6f2; border-left: 3px solid #0b6e4f;
+    padding: 4px 9px; margin: 0 0 6px; border-radius: 0 4px 4px 0;
+  }
+  h2 { font-size: 11.5px; margin: 7px 0 3px; padding-bottom: 2px; border-bottom: 1.5px solid #d8dee6; }
+  h2 .n { color:#0b6e4f; margin-right:5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 9px; }
+  th, td { border: 1px solid #d0d7e0; padding: 2px 5px; text-align: left; vertical-align: top; }
+  th { background: #f0f3f7; font-weight: 600; }
+  .tag { font-weight:700; color:#b1361b; }
+  .ok { color:#0b6e4f; font-weight:700; }
+  code, pre { font-family: "Cascadia Mono", Consolas, "Courier New", monospace; }
+  td code, p code { background:#f2f4f7; padding:0 2px; border-radius:2px; font-size:8.7px; color:#b1361b; }
+  .cols { display: flex; gap: 8px; }
+  .col { flex: 1; }
+  .case { border:1px solid #d8dee6; border-radius:4px; padding:4px 7px; height:100%; }
+  .case .t { font-weight:700; font-size:10px; margin-bottom:3px; }
+  .case .t .idx { display:inline-block; width:15px; height:15px; line-height:15px; text-align:center; background:#b1361b; color:#fff; border-radius:50%; font-size:9px; margin-right:4px;}
+  .case .why { color:#8a4b12; margin:3px 0; }
+  .chk { margin:3px 0 0; padding-left:15px; }
+  .chk li { margin:1px 0; }
+  .lbl { font-weight:600; color:#0b6e4f; }
+  .diff { display:flex; gap:8px; }
+  .diff > div { flex:1; }
+  pre { margin:0; padding:4px 6px; border-radius:4px; font-size:8.2px; line-height:1.35; overflow:auto; }
+  .before { background:#fdf0ee; border:1px solid #f0c9c1; }
+  .after  { background:#eef7f1; border:1px solid #bfe3cd; }
+  .cap { font-size:8.7px; font-weight:600; margin-bottom:3px; }
+  .before .cap{ color:#b1361b; } .after .cap{ color:#0b6e4f; }
+  .add { background:#c9ecd6; }
+  .qa { border:1px solid #d8dee6; border-radius:4px; padding:4px 8px; background:#fafbfc; }
+  .qa .q { font-weight:700; color:#1b4f9c; }
+  .qa .a { margin-top:3px; }
+  .foot { margin-top:6px; padding-top:4px; border-top:1px dashed #c8d0da; font-size:8px; color:#7a8492; }
+  @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>第 8、10 章代码实测汇报<span class="badge">4 处修正 · 全部完成</span></h1>
+  <div class="sub">2026-12-01　|　方法：教材代码块忠实照抄进真实工程（TS 5.8 / Vitest 3.2 / Fastify 5 / drizzle 0.44 / SQLite），跑类型检查 + 测试 + 真库执行　|　结果：tsc 零错误 · 7/7 测试通过</div>
+
+  <div class="lede">
+    <b>一句话结论：</b>学生照抄教材就会踩的 4 个坑已全部修正并同步到数字教材与打印版。其中第 1、2 处是「测试看着该绿却红」的隐蔽陷阱，第 3 处照抄直接 500，第 4 处编译期就报错。可复跑工程保留在 <code>_verify/</code>。
+  </div>
+
+  <h2><span class="n">一</span>4 处修正一览</h2>
+  <table>
+    <tr><th style="width:4%">#</th><th style="width:11%">位置</th><th style="width:29%">症状（实测证据）</th><th style="width:31%">根因</th><th style="width:18%">修法</th><th style="width:7%">状态</th></tr>
+    <tr><td class="tag">1</td><td>第8章<br>AC-2 / 测试</td><td>错误密码 <code>wrong</code>（5 位）→ 返回 <b>400「格式不正确」</b>，而非期望的 <b>401</b>，测试红</td><td><code>LoginSchema.password.min(6)</code> 先于业务校验生效；§8.1 又规定密码 ≥6</td><td>改 <code>wrongpass</code>，并补「测试输入须先过格式校验」说明</td><td class="ok">已修</td></tr>
+    <tr><td class="tag">2</td><td>第8章<br>session 配置</td><td>密码错误的 401 <b>仍带 <code>set-cookie: sessionId=…</code></b>，「不下发 session」断言失败</td><td><code>@fastify/session</code> 默认 <code>saveUninitialized: true</code>，任何请求都下发空 session</td><td>显式加 <code>saveUninitialized: false</code></td><td class="ok">已修</td></tr>
+    <tr><td class="tag">3</td><td>第8章<br>buildApp</td><td><code>opts.auth</code> 为 <code>undefined</code>，登录<b>直接 500</b>（见第四节实测）</td><td><code>buildApp({db})</code> 与 <code>authRoutes(opts:{auth})</code> 未对接，注册时没传 auth</td><td>入参加 <code>auth</code>，注册传入，测试补 <code>makeAuth()</code></td><td class="ok">已修</td></tr>
+    <tr><td class="tag">4</td><td>第9+10章<br>schema</td><td><b>5 处 tsc 错误</b>：<code>Property 'version' does not exist</code>；绕过 TS 则运行时 <code>no such column: version</code></td><td>第 9 章建表漏 <code>version</code> 列，第 10 章却用它做乐观锁</td><td>第 9 章补列，两章补交叉说明</td><td class="ok">已修</td></tr>
+  </table>
+
+  <h2><span class="n">二</span>重点展开：第 1、2 处 · 学生怎么自查</h2>
+  <div class="cols">
+    <div class="col">
+      <div class="case">
+        <div class="t"><span class="idx">1</span>错误密码写 5 位，被格式校验拦成 400</div>
+        <div class="why"><b>为什么发生：</b>登录路由第一步是 <code>LoginSchema.safeParse</code>，<code>password.min(6)</code> 不过就直接 400 返回，根本走不到「查用户 → 验密码 → 401」那段。<code>wrong</code> 只有 5 位，于是学生盯着 <code>toBe(401)</code> 却收到 400，怎么改断言都不对。</div>
+        <div><span class="lbl">学生自查三步：</span></div>
+        <ol class="chk">
+          <li><b>先打印实际值</b>，别急着改断言：<code>console.log(res.statusCode, res.body)</code>。看到 400 +「格式不正确」，线索就找到了。</li>
+          <li><b>读响应体判断是谁拦的</b>：「格式不正确」是 Zod 说的，「用户名或密码错误」才是业务说的。两句话定位到不同层。</li>
+          <li><b>让错误输入也「看起来合法」</b>：错误密码照样要 ≥6 位。<code>wrongpass</code> 才测得到业务分支。<span class="tag">切忌把断言改成 400 让它变绿</span>——那是把判据反向改写。</li>
+        </ol>
+        <div class="why" style="margin-top:4px"><b>一句口诀：</b>要测「业务拒绝」，先让输入通过「格式校验」这道门。</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="case">
+        <div class="t"><span class="idx">2</span>登录失败也下发 sessionId，断言落空</div>
+        <div class="why"><b>为什么发生：</b><code>@fastify/session</code> 默认 <code>saveUninitialized: true</code>——每个请求（含失败的 401）都会新建空 session 并写 <code>Set-Cookie</code>。于是「不下发 session」这条判据在默认配置下永远不成立，这不是实现错，是插件默认行为与判据冲突。</div>
+        <div><span class="lbl">学生自查三步：</span></div>
+        <ol class="chk">
+          <li><b>把 header 打出来看</b>：<code>console.log(res.headers['set-cookie'])</code>。若失败响应里也有 <code>sessionId=…</code>，就是它。</li>
+          <li><b>查插件默认项</b>：翻文档搜 <code>saveUninitialized</code>，默认 <code>true</code>。理解了「它为什么发」，才知道不是自己代码错。</li>
+          <li><b>显式关掉</b>：注册 session 时加 <code>saveUninitialized: false</code>。实测加上后三条测试全绿。</li>
+        </ol>
+        <div class="why" style="margin-top:4px"><b>一句心法：</b>认证代码要看「失败时发生了什么」——错误码、提示、有没有多出 cookie。能登录不算证据。</div>
+      </div>
+    </div>
+  </div>
+
+  <h2><span class="n">三</span>第 9 章建表补 version 列 · 改前 / 改后</h2>
+  <div class="diff">
+    <div>
+      <div class="cap before">改前（第 9 章 §9.6.1，漏列）</div>
+      <pre class="before">export const courses = sqliteTable('courses', {
+  id: text('id').primaryKey(),
+  name: text('name').notNull(),
+  credits: integer('credits').notNull(),
+  capacity: integer('capacity').notNull(),
+  enrolledCount: integer('enrolled_count')
+    .notNull().default(0),
+  schedule: text('schedule').notNull(),
+  teacherId: text('teacher_id').notNull()
+    .references(() =&gt; users.id),
+  createdAt: integer('created_at',
+    { mode: 'timestamp_ms' }).notNull(),
+});
+<span style="color:#b1361b">// 无 version 列</span></pre>
+    </div>
+    <div>
+      <div class="cap after">改后（补一行，其余不动）</div>
+      <pre class="after">export const courses = sqliteTable('courses', {
+  id: text('id').primaryKey(),
+  name: text('name').notNull(),
+  credits: integer('credits').notNull(),
+  capacity: integer('capacity').notNull(),
+  enrolledCount: integer('enrolled_count')
+    .notNull().default(0),
+<span class="add">  version: integer('version')       // ← 新增</span>
+<span class="add">    .notNull().default(0),</span>
+  schedule: text('schedule').notNull(),
+  teacherId: text('teacher_id').notNull()
+    .references(() =&gt; users.id),
+  createdAt: integer('created_at',
+    { mode: 'timestamp_ms' }).notNull(),
+});</pre>
+    </div>
+  </div>
+  <div style="font-size:8.8px;margin-top:4px;color:#444">
+    <b>为什么必须加：</b>第 10 章条件更新用 <code>sql\`${courses.version} + 1\`` 和 <code>eq(courses.version, course.version)</code> 做乐观锁。缺列时——<b>编译期</b>：5 处 <code>TS2339 / TS2353</code>（<code>Property 'version' does not exist</code>）；<b>运行期</b>（绕过 TS 时）：SQLite 抛 <code>no such column: version</code>。补列后 tsc 零错误、条件更新实测通过。<b>「只加不改」约定允许加列</b>，这正是典型场景。
+  </div>
+
+  <h2><span class="n">四</span>问题答复：第 3 处是否需要修补？</h2>
+  <div class="qa">
+    <div class="q">Q：1、2 已修补，第 3 处（buildApp 未传 auth）是否需要修补？</div>
+    <div class="a"><b>需要，而且已经修了。</b>你可能记成只修了 1、2——本次 4 处是<b>一起修完</b>的。实测证据：按教材改前写法（<code>buildApp(opts:{db})</code> + <code>app.register(authRoutes,{prefix:'/'})</code>）注入 <code>/login</code>，<code>opts.auth</code> 实测为 <code>undefined</code>，响应 <b>500</b>，报文 <code>Cannot read properties of undefined (reading 'findByUsername')</code>。这不是「节选省略」，学生照抄必然崩。</div>
+    <div class="a" style="margin-top:3px"><b>修法回顾：</b><code>buildApp</code> 入参由 <code>{db}</code> 改为 <code>{db, auth}</code>；注册改为 <code>(i)=&gt;authRoutes(i,{auth:opts.auth})</code>；测试补 <code>makeAuth(db)</code> 助手（种子 student1 + 返回 <code>findByUsername</code>）。修后登录 302、错误密码 401、越权 403 三条测试全绿。</div>
+  </div>
+
+  <div class="foot">
+    交付物：<code>教材代码实测记录.md</code>（详版）· 本页 <code>实测汇报-一页纸.html/pdf</code> · 可复跑工程 <code>_verify/</code>（<code>npx tsc --noEmit &amp;&amp; npx vitest run</code>）。
+    已同步产物：<code> digital教材/教材.html</code>、<code>项目驱动的TS程序设计.pdf</code>（202 页）。顺手修复 build.py 的 exFAT 写锁（临时文件 + 原子替换）。
+  </div>
+
+</div>
+</body>
+</html>

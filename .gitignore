@@ -1,0 +1,31 @@
+# 依赖与构建产物
+node_modules/
+__pycache__/
+*.pyc
+.build/
+dist/
+*.log
+
+# 审计与过程备份（含旧版写死路径的脚本，不公开）
+.workbuddy*/
+.workbuddy-audit-backup-*/
+*_bak/
+*.bak
+*.bak-*
+
+# 外部审阅原件（审阅输入，不是课程产物）
+教材审阅报告.docx
+教材审阅报告.pdf
+项目驱动的TS程序设计_教材审核报告.docx
+
+# 编辑器与系统
+.vscode/*
+!.vscode/settings.example.json
+.DS_Store
+Thumbs.db
+*.swp
+
+# 中间稿
+combined.md
+combined.html
+*.tmp

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" viewBox="0 0 680 250" role="img" aria-label="多语言边界三形态"><style>
+:root{
+  --bg:#fbfbf9; --panel:#ffffff; --ink:#1c1c1a; --muted:#6b6b66;
+  --line:#d8d8d2; --accent:#1f6f54; --accent-soft:#eaf3ee;
+  --code-bg:#f5f5f2; --warn:#a8471f; --warn-soft:#fbf0ea;
+}
+text{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif}
+.fig .box{fill:var(--panel);stroke:var(--line);stroke-width:1.2}
+.fig .nd rect{fill:var(--panel);stroke:var(--line);stroke-width:1.2}
+.fig .nd rect.hi{fill:var(--accent-soft);stroke:var(--accent)}
+.fig .step rect{stroke:var(--line);stroke-width:1.2}
+.fig .s0{fill:var(--code-bg)}
+.fig .s1{fill:var(--warn-soft)}
+.fig .s2{fill:var(--accent-soft)}
+.fig .s3{fill:var(--accent);opacity:.85}
+.fig text{fill:var(--ink);font-size:12px}
+.fig text.h{font-size:12.5px;font-weight:700}
+.fig text.sm{font-size:10.5px}
+.fig text.code{font-family:Consolas,monospace;font-size:11px}
+.fig text.muted{fill:var(--muted)}
+.fig text.bad{fill:var(--warn);font-weight:600}
+.fig .mid{text-anchor:middle}
+.fig .lk path,.fig .lk line,.fig path.lk,.fig line.lk{stroke:var(--accent);stroke-width:1.4;fill:none}
+.fig .lk .skip{stroke:var(--muted);stroke-dasharray:4 3}
+.fig .ax{stroke:var(--line);stroke-width:1.2}
+.fig .trk{stroke:var(--line);stroke-width:2.5;fill:none}
+.fig .trk.A{stroke:var(--accent)}
+.fig .trk.B{stroke:var(--warn)}
+.fig .ptA{fill:var(--accent)}
+.fig .ptB{fill:var(--warn)}
+.fig .gap{fill:var(--warn);opacity:.09}
+.fig .scan{stroke:var(--accent);stroke-width:2;opacity:0}
+.fig .drift{fill:var(--warn);opacity:.10;stroke:var(--warn);stroke-dasharray:4 3;stroke-width:1}
+.fig .dash{stroke-dasharray:5 4}
+.fig .ban path{stroke:var(--warn);stroke-width:2}
+.fig .banline{stroke:var(--warn);stroke-width:1.6;fill:none;stroke-dasharray:5 3}
+.fig .banx path{stroke:var(--warn);stroke-width:2.4;fill:none;stroke-linecap:round}
+.fig .pit path.pit-l{stroke:var(--warn);stroke-width:1;stroke-dasharray:3 3}
+.fig .pit circle{fill:var(--warn)}
+.fig .spark{fill:var(--accent)}
+.fig .ty{fill:var(--accent)}
+</style>
+    <g class="nd">
+      <rect x="16" y="30" width="196" height="150" rx="8"/><rect x="242" y="30" width="196" height="150" rx="8"/><rect x="468" y="30" width="196" height="150" rx="8"/>
+    </g>
+    <g class="mid">
+      <text x="114" y="56" class="h">① 进程内 FFI</text>
+      <text x="340" y="56" class="h">② 进程间 HTTP</text>
+      <text x="566" y="56" class="h">③ 数据层 SQL</text>
+    </g>
+    <g class="sm">
+      <text x="32" y="82">TS ↔ Rust（napi）</text><text x="32" y="104" class="muted">延迟：纳秒～微秒</text>
+      <text x="32" y="126" class="bad">失败 = 崩溃 / UB</text><text x="32" y="148" class="muted">难在：类型映射、内存</text>
+      <text x="32" y="168" class="muted">测试：同一组 fixture</text>
+
+      <text x="258" y="82">前端 ↔ 后端</text><text x="258" y="104" class="muted">延迟：毫秒</text>
+      <text x="258" y="126" class="bad">失败 = 超时 / 版本错配</text><text x="258" y="148" class="muted">难在：契约、序列化</text>
+      <text x="258" y="168" class="muted">测试：契约测试</text>
+
+      <text x="484" y="82">TS ↔ 数据库</text><text x="484" y="104" class="muted">延迟：微秒～毫秒</text>
+      <text x="484" y="126" class="bad">失败 = 语义漂移</text><text x="484" y="148" class="muted">难在：NULL、排序、精度</text>
+      <text x="484" y="168" class="muted">测试：不可见，靠审计</text>
+    </g>
+    <text x="340" y="208" class="sm mid">越靠右越隐蔽：前两种会报错，第三种不会</text>
+    <text x="340" y="228" class="sm mid">NULL &lt;&gt; '张三' 是 UNKNOWN，不是 true —— query builder 会把它藏起来</text>
+  </svg>

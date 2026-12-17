@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" viewBox="0 0 680 200" role="img" aria-label="类型擦除示意"><style>
+:root{
+  --bg:#fbfbf9; --panel:#ffffff; --ink:#1c1c1a; --muted:#6b6b66;
+  --line:#d8d8d2; --accent:#1f6f54; --accent-soft:#eaf3ee;
+  --code-bg:#f5f5f2; --warn:#a8471f; --warn-soft:#fbf0ea;
+}
+text{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif}
+.fig .box{fill:var(--panel);stroke:var(--line);stroke-width:1.2}
+.fig .nd rect{fill:var(--panel);stroke:var(--line);stroke-width:1.2}
+.fig .nd rect.hi{fill:var(--accent-soft);stroke:var(--accent)}
+.fig .step rect{stroke:var(--line);stroke-width:1.2}
+.fig .s0{fill:var(--code-bg)}
+.fig .s1{fill:var(--warn-soft)}
+.fig .s2{fill:var(--accent-soft)}
+.fig .s3{fill:var(--accent);opacity:.85}
+.fig text{fill:var(--ink);font-size:12px}
+.fig text.h{font-size:12.5px;font-weight:700}
+.fig text.sm{font-size:10.5px}
+.fig text.code{font-family:Consolas,monospace;font-size:11px}
+.fig text.muted{fill:var(--muted)}
+.fig text.bad{fill:var(--warn);font-weight:600}
+.fig .mid{text-anchor:middle}
+.fig .lk path,.fig .lk line,.fig path.lk,.fig line.lk{stroke:var(--accent);stroke-width:1.4;fill:none}
+.fig .lk .skip{stroke:var(--muted);stroke-dasharray:4 3}
+.fig .ax{stroke:var(--line);stroke-width:1.2}
+.fig .trk{stroke:var(--line);stroke-width:2.5;fill:none}
+.fig .trk.A{stroke:var(--accent)}
+.fig .trk.B{stroke:var(--warn)}
+.fig .ptA{fill:var(--accent)}
+.fig .ptB{fill:var(--warn)}
+.fig .gap{fill:var(--warn);opacity:.09}
+.fig .scan{stroke:var(--accent);stroke-width:2;opacity:0}
+.fig .drift{fill:var(--warn);opacity:.10;stroke:var(--warn);stroke-dasharray:4 3;stroke-width:1}
+.fig .dash{stroke-dasharray:5 4}
+.fig .ban path{stroke:var(--warn);stroke-width:2}
+.fig .banline{stroke:var(--warn);stroke-width:1.6;fill:none;stroke-dasharray:5 3}
+.fig .banx path{stroke:var(--warn);stroke-width:2.4;fill:none;stroke-linecap:round}
+.fig .pit path.pit-l{stroke:var(--warn);stroke-width:1;stroke-dasharray:3 3}
+.fig .pit circle{fill:var(--warn)}
+.fig .spark{fill:var(--accent)}
+.fig .ty{fill:var(--accent)}
+</style>
+    <rect x="20" y="26" width="280" height="120" rx="8" class="box"/>
+    <text x="36" y="48" class="sm muted">你写的（.ts）</text>
+    <text x="36" y="76" class="code">const id<tspan class="ty">: CourseId</tspan> =</text>
+    <text x="52" y="98" class="code">req.params.id<tspan class="ty"> as CourseId</tspan>;</text>
+    <text x="36" y="126" class="code">courseRepo.find(id)<tspan class="ty">: Course</tspan></text>
+
+    <path d="M308,86 H372" class="lk" marker-end="url(#ar)"/>
+    <text x="340" y="76" class="sm mid">tsc</text>
+
+    <rect x="380" y="26" width="280" height="120" rx="8" class="box"/>
+    <text x="396" y="48" class="sm muted">跑起来的（.js）</text>
+    <text x="396" y="76" class="code">const id =</text>
+    <text x="412" y="98" class="code">req.params.id;</text>
+    <text x="396" y="126" class="code">courseRepo.find(id)</text>
+
+    <text x="340" y="176" class="sm mid">运行时拿不到任何类型信息 → 边界数据必须重新校验</text>
+  </svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" viewBox="0 0 680 250" role="img" aria-label="TOCTOU 时间线"><style>
+:root{
+  --bg:#fbfbf9; --panel:#ffffff; --ink:#1c1c1a; --muted:#6b6b66;
+  --line:#d8d8d2; --accent:#1f6f54; --accent-soft:#eaf3ee;
+  --code-bg:#f5f5f2; --warn:#a8471f; --warn-soft:#fbf0ea;
+}
+text{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif}
+.fig .box{fill:var(--panel);stroke:var(--line);stroke-width:1.2}
+.fig .nd rect{fill:var(--panel);stroke:var(--line);stroke-width:1.2}
+.fig .nd rect.hi{fill:var(--accent-soft);stroke:var(--accent)}
+.fig .step rect{stroke:var(--line);stroke-width:1.2}
+.fig .s0{fill:var(--code-bg)}
+.fig .s1{fill:var(--warn-soft)}
+.fig .s2{fill:var(--accent-soft)}
+.fig .s3{fill:var(--accent);opacity:.85}
+.fig text{fill:var(--ink);font-size:12px}
+.fig text.h{font-size:12.5px;font-weight:700}
+.fig text.sm{font-size:10.5px}
+.fig text.code{font-family:Consolas,monospace;font-size:11px}
+.fig text.muted{fill:var(--muted)}
+.fig text.bad{fill:var(--warn);font-weight:600}
+.fig .mid{text-anchor:middle}
+.fig .lk path,.fig .lk line,.fig path.lk,.fig line.lk{stroke:var(--accent);stroke-width:1.4;fill:none}
+.fig .lk .skip{stroke:var(--muted);stroke-dasharray:4 3}
+.fig .ax{stroke:var(--line);stroke-width:1.2}
+.fig .trk{stroke:var(--line);stroke-width:2.5;fill:none}
+.fig .trk.A{stroke:var(--accent)}
+.fig .trk.B{stroke:var(--warn)}
+.fig .ptA{fill:var(--accent)}
+.fig .ptB{fill:var(--warn)}
+.fig .gap{fill:var(--warn);opacity:.09}
+.fig .scan{stroke:var(--accent);stroke-width:2;opacity:0}
+.fig .drift{fill:var(--warn);opacity:.10;stroke:var(--warn);stroke-dasharray:4 3;stroke-width:1}
+.fig .dash{stroke-dasharray:5 4}
+.fig .ban path{stroke:var(--warn);stroke-width:2}
+.fig .banline{stroke:var(--warn);stroke-width:1.6;fill:none;stroke-dasharray:5 3}
+.fig .banx path{stroke:var(--warn);stroke-width:2.4;fill:none;stroke-linecap:round}
+.fig .pit path.pit-l{stroke:var(--warn);stroke-width:1;stroke-dasharray:3 3}
+.fig .pit circle{fill:var(--warn)}
+.fig .spark{fill:var(--accent)}
+.fig .ty{fill:var(--accent)}
+</style>
+    <!-- 时间轴 -->
+    <line x1="70" y1="196" x2="640" y2="196" class="ax"/>
+    <g class="sm muted">
+      <text x="100" y="216" class="mid">t1</text><text x="220" y="216" class="mid">t2</text>
+      <text x="340" y="216" class="mid">t3</text><text x="460" y="216" class="mid">t4</text>
+      <text x="580" y="216" class="mid">t5</text>
+    </g>
+    <!-- 缝隙高亮 -->
+    <rect id="gap" x="340" y="30" width="120" height="166" class="gap"/>
+    <text x="400" y="24" class="bad mid sm">↑ 这段缝隙 = TOCTOU</text>
+    <!-- 轨道 A -->
+    <text x="26" y="70" class="sm">请求 A</text>
+    <line x1="100" y1="64" x2="580" y2="64" class="trk"/>
+    <circle cx="100" cy="64" r="5" class="ptA" data-t="1"/><text x="100" y="52" class="sm mid">读 0</text>
+    <circle cx="340" cy="64" r="5" class="ptA" data-t="3"/><text x="340" y="52" class="sm mid">判"可写"</text>
+    <circle cx="460" cy="64" r="5" class="ptA" data-t="4"/><text x="470" y="52" class="sm">写 1</text>
+    <!-- 轨道 B -->
+    <text x="26" y="130" class="sm">请求 B</text>
+    <line x1="100" y1="124" x2="580" y2="124" class="trk"/>
+    <circle cx="220" cy="124" r="5" class="ptB" data-t="2"/><text x="220" y="112" class="sm mid">读 0</text>
+    <circle cx="340" cy="124" r="5" class="ptB" data-t="3"/><text x="340" y="112" class="sm mid">判"可写"</text>
+    <circle cx="580" cy="124" r="5" class="ptB" data-t="5"/><text x="580" y="112" class="sm mid">写 1（覆盖）</text>
+    <!-- 结果 -->
+    <text x="356" y="166" class="bad">enrolled = 1，但选课记录 2 条</text>
+    <!-- 扫描线 -->
+    <line id="scan" x1="70" y1="30" x2="70" y2="196" class="scan"/>
+  </svg>
